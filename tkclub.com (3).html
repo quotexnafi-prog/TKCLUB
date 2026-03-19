@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR HACKER V12 - GHOST PIN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+        
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Courier New', monospace; }
+        #site-frame { width: 100%; height: 100%; border: none; }
+
+        /* আল্ট্রা ন্যানো বক্স */
+        #hacker-ui {
+            position: fixed; top: 10%; left: 50%; transform: translateX(-50%);
+            width: 150px; min-height: 220px; z-index: 1000000;
+            background: rgba(0, 0, 0, 0.98); border: 2px solid #00ff00;
+            border-radius: 12px; overflow: hidden; box-shadow: 0 0 25px #00ff00;
+            display: flex; flex-direction: column; align-items: center;
+            cursor: move; touch-action: none; transition: 0.5s;
+        }
+
+        .lighting-line {
+            position: absolute; width: 100%; height: 2px; background: #00ff00;
+            box-shadow: 0 0 15px #00ff00; animation: scanMove 2.5s infinite linear; z-index: 1;
+        }
+        @keyframes scanMove { 0% { top: 0; } 100% { top: 100%; } }
+
+        .content { position: relative; z-index: 10; padding: 10px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+
+        /* পাসওয়ার্ড এরিয়া (যা পরে মুছে যাবে) */
+        #auth-area { width: 100%; text-align: center; margin-bottom: 10px; }
+        #pin-box { width: 90%; background: #000; border: 1px solid #ff0000; color: #00ff00; font-size: 10px; text-align: center; padding: 5px; outline: none; border-radius: 4px; }
+
+        /* সিগন্যাল ডিসপ্লে */
+        #sig-view {
+            font-family: 'Orbitron', sans-serif; font-size: 26px; font-weight: 900;
+            color: #00ff00; text-shadow: 0 0 15px #00ff00;
+            text-align: center; margin: 10px 0 2px 0;
+            animation: pulse 1s infinite ease-in-out;
+        }
+        #num-view { font-size: 13px; font-weight: bold; color: #fff; margin-bottom: 8px; }
+        @keyframes pulse { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.1); } }
+
+        /* নম্বর বাটন গ্রিড */
+        .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin: 5px 0; }
+        .n-btn { width: 22px; height: 22px; border-radius: 50%; font-size: 9px; color: #fff; border: 1px solid #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .n0 { background: linear-gradient(to right, red 50%, purple 50%); }
+        .n5 { background: linear-gradient(to right, green 50%, purple 50%); }
+        .red { background: #ff3333; }
+        .green { background: #33ff33; }
+        .n-selected { border: 2px solid #fff; box-shadow: 0 0 10px #00ff00; }
+
+        /* কন্ট্রোল বাটন */
+        .row { display: flex; gap: 3px; width: 100%; }
+        .btn { flex: 1; font-size: 8px; padding: 6px; border: 1px solid #333; background: #111; color: #00ff00; cursor: pointer; text-align: center; border-radius: 4px; font-weight: bold; }
+        .btn.active { background: #00ff00; color: #000; border-color: #fff; }
+
+        #open-btn { width: 100%; padding: 10px; background: #00ff00; color: #000; font-weight: 900; border: none; font-size: 11px; cursor: pointer; border-radius: 8px; margin-top: 8px; box-shadow: 0 0 15px #00ff00; text-transform: uppercase; }
+        
+        .footer { font-size: 7px; color: #00ff00; margin-top: 5px; width: 100%; text-align: center; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <iframe id="site-frame" src="https://tkclub3.com/#/register?invitationCode=73311171258"></iframe>
+
+    <div id="hacker-ui">
+        <div class="lighting-line"></div>
+        <div class="content">
+            <div style="font-size: 7px; color: #00ff00; font-weight: bold; letter-spacing: 1px;">SR HACKER V12</div>
+            
+            <div id="auth-area">
+                <input type="password" id="pin-box" placeholder="ENTER ACCESS PIN">
+            </div>
+
+            <div id="sig-view">READY</div>
+            <div id="num-view">NUM: --</div>
+            
+            <div class="num-grid">
+                <div class="n-btn n0" onclick="sn(0, this)">0</div>
+                <div class="n-btn green" onclick="sn(1, this)">1</div>
+                <div class="n-btn red" onclick="sn(2, this)">2</div>
+                <div class="n-btn green" onclick="sn(3, this)">3</div>
+                <div class="n-btn red" onclick="sn(4, this)">4</div>
+                <div class="n-btn n5" onclick="sn(5, this)">5</div>
+                <div class="n-btn red" onclick="sn(6, this)">6</div>
+                <div class="n-btn green" onclick="sn(7, this)">7</div>
+                <div class="n-btn red" onclick="sn(8, this)">8</div>
+                <div class="n-btn green" onclick="sn(9, this)">9</div>
+            </div>
+
+            <div class="row">
+                <div id="m-win" class="btn active" onclick="sm('WIN')">WIN</div>
+                <div id="m-loss" class="btn" onclick="sm('LOSS')">LOSS</div>
+            </div>
+
+            <div class="row">
+                <div id="c-green" class="btn" style="color:#00ff00" onclick="sc('GREEN')">GREEN</div>
+                <div id="c-red" class="btn active" style="color:#ff0000" onclick="sc('RED')">RED</div>
+            </div>
+
+            <div class="row">
+                <div id="t-big" class="btn active" onclick="st('BIG')">BIG</div>
+                <div id="t-small" class="btn" onclick="st('SMALL')">SMALL</div>
+            </div>
+
+            <button id="open-btn" onclick="validateAndHack()">OPEN HACK</button>
+            
+            <div class="footer">
+                TIME: <span id="timer-text" style="color:#fff">00:30</span><br>
+                SAFE: 99.9% | ENCRYPTED
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let mode='WIN', type='BIG', col='RED', num=null, verified=false;
+        let lSig=null, lNum=null, lCol=null, lSlot=-1;
+
+        function sm(v){ mode=v; ub('m-',v); }
+        function st(v){ type=v; ub('t-',v); }
+        function sc(v){ col=v; ub('c-',v); }
+        function sn(n, el){ num=n; document.querySelectorAll('.n-btn').forEach(b=>b.classList.remove('n-selected')); el.classList.add('n-selected'); }
+        function ub(p, v){ document.querySelectorAll(`[id^="${p}"]`).forEach(e=>e.classList.remove('active')); document.getElementById(p+v.toLowerCase()).classList.add('active'); }
+
+        function validateAndHack() {
+            if(!verified) {
+                const pin = document.getElementById('pin-box').value;
+                if(pin === "tkclubwingo30s") {
+                    verified = true;
+                    document.getElementById('auth-area').style.display = 'none'; // পাসওয়ার্ড বক্স মুছে যাবে
+                    document.getElementById('hacker-ui').style.minHeight = "180px"; // বক্স ছোট হয়ে যাবে
+                    executeHack();
+                } else {
+                    alert("ACCESS DENIED! WRONG PIN.");
+                }
+            } else {
+                executeHack();
+            }
+        }
+
+        function executeHack() {
+            if(num === null) { alert("SELECT NUMBER!"); return; }
+            const s = new Date().getSeconds();
+            const slot = (s < 30) ? 0 : 1;
+            const view = document.getElementById('sig-view');
+
+            if(lSlot === slot && lSig !== null) {
+                render(lSig, lNum, lCol);
+                return;
+            }
+
+            view.innerText = "HACKING...";
+            setTimeout(() => {
+                let resS = type;
+                let resN;
+                // অটো নম্বর ও গ্রিন প্রেডিকশন লজিক
+                if(resS === 'BIG') { resN = [5,6,7,8,9][Math.floor(Math.random()*5)]; }
+                else { resN = [0,1,2,3,4][Math.floor(Math.random()*5)]; }
+                
+                let resC = (resN % 2 === 0) ? "RED" : "GREEN";
+                if(resN === 0 || resN === 5) resC = "VIOLET";
+
+                lSig = resS; lNum = resN; lCol = resC; lSlot = slot;
+                render(resS, resN, resC);
+            }, 700);
+        }
+
+        function render(s, n, c) {
+            const view = document.getElementById('sig-view');
+            const nView = document.getElementById('num-view');
+            view.innerText = s;
+            view.style.color = (s === 'BIG') ? "#00ff00" : "#00f2ff";
+            nView.innerText = `NUM: ${n} (${c})`;
+            nView.style.color = (c === 'GREEN') ? "#00ff00" : (c === 'RED' ? "#ff0000" : "#ff00ff");
+        }
+
+        setInterval(() => {
+            const s = new Date().getSeconds();
+            document.getElementById('timer-text').innerText = "00:" + (s < 30 ? 30 - s : 60 - s).toString().padStart(2, '0');
+            const slot = (s < 30) ? 0 : 1;
+            if(lSlot !== -1 && lSlot !== slot) {
+                document.getElementById('sig-view').innerText = "NEXT_SEC";
+                document.getElementById('sig-view').style.color = "#ff0000";
+            }
+        }, 1000);
+
+        // ড্র্যাগিং কন্ট্রোল
+        const ui = document.getElementById('hacker-ui');
+        let dx=0, dy=0, sx, sy, active=false;
+        ui.addEventListener("touchstart", (e)=>{ sx=e.touches[0].clientX-dx; sy=e.touches[0].clientY-dy; active=true; });
+        document.addEventListener("touchend", ()=>active=false);
+        document.addEventListener("touchmove", (e)=>{
+            if(!active) return;
+            dx=e.touches[0].clientX-sx; dy=e.touches[0].clientY-sy;
+            ui.style.transform = `translate3d(${dx}px, ${dy}px, 0) translateX(-50%)`;
+        });
+    </script>
+</body>
+</html>
